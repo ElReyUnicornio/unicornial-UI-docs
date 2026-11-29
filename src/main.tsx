@@ -2,7 +2,10 @@ import { StrictMode, Suspense, lazy } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "unicornial-ui";
+import { Analytics } from "@vercel/analytics/react";
 import { Landing } from "./pages/Landing";
+import DocsSkeleton from "./components/skeletons/docsSkeleton";
+import PreviewSkeleton from "./components/skeletons/previewSkeleton";
 // after unicornial-ui, so the app's Tailwind utilities win over the library's
 import "./index.css";
 
@@ -23,11 +26,13 @@ createRoot(document.getElementById("root")!).render(
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Landing />} />
-          <Route path="/docs/:section?/:item?" element={<Suspense fallback={<p role="status" className="p-6">Loading docs…</p>}><Docs /></Suspense>} />
-          <Route path="/preview/:slug" element={<Suspense fallback={<p role="status" className="preview-loading">Loading preview…</p>}><Preview /></Suspense>} />
+          <Route path="/docs/:section?/:item?" element={<Suspense fallback={<DocsSkeleton />}><Docs /></Suspense>} />
+          <Route path="/preview/:slug" element={<Suspense fallback={<PreviewSkeleton />}><Preview /></Suspense>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
+      {/* the playgrounds load /preview in a frame; those are not page views */}
+      <Analytics beforeSend={(event) => (new URL(event.url).pathname.startsWith("/preview/") ? null : event)} />
     </ThemeProvider>
   </StrictMode>,
 );

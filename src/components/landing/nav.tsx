@@ -1,10 +1,10 @@
+import { Github } from "flowbite-react-icons/solid";
 import { Link } from "react-router-dom";
 import { Header } from "unicornial-ui";
 import Logo from "../../assets/logo.svg";
 import { ACCENT, REPO } from "../../constants/landing";
 import type { Palette } from "../../types/palette";
 import ThemeToggle from "../atoms/themeToggle";
-import Github from "../icons/github";
 
 export default function Nav({ p, setDark }: { p: Palette; setDark: (v: boolean) => void }) {
   // the landing draws its own focus outline (index.css), so drop the library's ring
@@ -47,7 +47,7 @@ export default function Nav({ p, setDark }: { p: Palette; setDark: (v: boolean) 
           className={`max-sm:hidden ${noRing}`}
           style={{ width: 44, height: 44, padding: 0, color: p.ink }}
         >
-          <Github />
+          <Github width={20} height={20} aria-hidden="true" />
         </Header.NavButton>
         <ThemeToggle p={p} setDark={setDark} />
       </nav>

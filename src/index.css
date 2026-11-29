@@ -16,3 +16,126 @@
 .landing .section {
   margin-top: clamp(72px, 9vw, 128px);
 }
+
+/* no visible scrollbars anywhere; everything still scrolls */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* the frame's height comes from its own `min-height`; small screens give the controls more room */
+.playground-frame,
+.playground-stage {
+  min-height: 400px;
+}
+@media (max-width: 640px) {
+  .playground-stage {
+    min-height: 300px;
+  }
+}
+
+/* control edges in the playground panel: the theme's border is about 1.2:1, WCAG asks 3:1 */
+.playground-panel input,
+.playground-panel button[aria-haspopup] {
+  border-color: #85829c !important;
+}
+.playground-panel [role="switch"][aria-checked="false"] {
+  background-color: #85829c !important;
+}
+
+/* comfortable touch targets where there is no mouse */
+@media (pointer: coarse) {
+  .docs button,
+  .docs header a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  /* switches keep their shape; their label row is the target */
+  .docs [role="switch"] {
+    min-height: 0;
+    min-width: 0;
+  }
+}
+.mobile-menu button[aria-label="Close"] {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  opacity: 1;
+}
+
+/* with no scrollbar, fading edges show that the list goes on */
+.nav-fade {
+  mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 48px), transparent);
+}
+
+/* search palette: near the top, over the blurred page */
+.search-dialog {
+  position: fixed;
+  inset: 12vh 0 auto;
+  margin: 0 auto;
+  width: min(640px, 100% - 24px);
+  max-height: min(560px, 76vh);
+  padding: 0;
+  border-width: 1px;
+  border-radius: 16px;
+  box-shadow: 0 24px 70px -20px rgb(10 8 30 / 0.55);
+  overscroll-behavior: contain;
+}
+/* only while open: an unconditional `display` would show a closed dialog */
+.search-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.search-dialog::backdrop {
+  background: rgb(10 8 20 / 0.4);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* the frame follows the theme from its first paint, before the preview has loaded */
+.preview-loading {
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px;
+  background: var(--theme-background);
+  color: var(--theme-text);
+}
+
+/* playground: preview and code beside the controls; stacked when there is no room */
+.playground-container {
+  container-type: inline-size;
+}
+.playground {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  grid-template-rows: 1fr auto;
+  grid-template-areas: "preview properties" "code properties";
+}
+.playground-preview {
+  grid-area: preview;
+}
+.playground-properties {
+  grid-area: properties;
+  border-left-width: 1px;
+}
+.playground-code {
+  grid-area: code;
+}
+@container (max-width: 760px) {
+  .playground {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "preview" "properties" "code";
+  }
+  .playground-properties {
+    border-left-width: 0;
+  }
+  .playground-frame {
+    min-height: 280px;
+  }
+}

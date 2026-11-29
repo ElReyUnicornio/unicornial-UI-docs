@@ -1,4 +1,4 @@
-export type Language = "ts" | "tsx";
+export type Language = "ts" | "tsx" | "bash";
 
 export type TokenType =
   | "plain"

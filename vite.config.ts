@@ -10,4 +10,12 @@ export default defineConfig({
     tailwindcss(),
     babel({ presets: [reactCompilerPreset()] })
   ],
+  build: {
+    rolldownOptions: {
+      treeshake: {
+        // the package doesn't declare `sideEffects: false`, so without this every icon is bundled
+        moduleSideEffects: [{ test: /flowbite-react-icons/, sideEffects: false }],
+      },
+    },
+  },
 })

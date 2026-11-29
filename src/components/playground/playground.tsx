@@ -1,15 +1,17 @@
-import { createElement, useState, type ComponentProps } from "react";
+import { createElement, useContext, useState, type ComponentProps } from "react";
 import { Switch, useTheme } from "unicornial-ui";
 import { MONO, looks as lookOptions } from "../../constants/landing";
-import { stageBackgrounds } from "../../constants/playground";
+import { PlaygroundModeContext } from "../../context/playgroundMode";
 import { glassBox } from "../../constants/styles";
-import type { AnyComponent, Control, PlaygroundProps } from "../../types/playground";
+import type { AnyComponent, Control, Look, PlaygroundProps } from "../../types/playground";
 import { palette } from "../../utils/palette";
 import { toJsx } from "../../utils/toJsx";
 import CodeBlock from "../atoms/codeBlock";
-import Handles from "../atoms/handles";
 import Segmented from "../atoms/segmented";
 import ControlField from "./controlField";
+import FramedPreview from "./framedPreview";
+import PlaygroundStage from "./playgroundStage";
+import PreviewFrame from "./previewFrame";
 
 /** Preview, code and prop controls for any component. */
 export default function Playground<C extends AnyComponent>({
@@ -18,77 +20,80 @@ export default function Playground<C extends AnyComponent>({
   controls,
   defaults,
   looks = false,
+  previewWidth,
+  previewHeight,
   render,
+  code,
+  snippet,
 }: PlaygroundProps<C>) {
   const initial = (defaults ?? {}) as Record<string, unknown>;
   const [values, setValues] = useState(initial);
-  const [look, setLook] = useState<(typeof lookOptions)[number]>("glass");
+  const [look, setLook] = useState<Look>("glass");
   const { dark, setDarkMode } = useTheme();
   const p = palette(dark.enabled);
-  const mode = dark.enabled ? "dark" : "light";
-  const stage = looks ? look : "default";
+  const playgroundMode = useContext(PlaygroundModeContext);
+  // with a framed preview the playground has its own dark mode; until it's used, it follows the page
+  const [ownDark, setOwnDark] = useState<boolean>();
+  const framed = playgroundMode.role === "host";
+  const isDark = ownDark ?? dark.enabled;
 
-  const props = looks
-    ? { ...values, themeVariant: look === "glass" ? "glass" : undefined }
-    : values;
+  const withLook = (current: Record<string, unknown>, currentLook: Look) =>
+    looks ? { ...current, themeVariant: currentLook === "glass" ? "glass" : undefined } : current;
+  const props = withLook(values, look);
   const setProp = (prop: PropertyKey, value: unknown) =>
     setValues((current) => ({ ...current, [prop]: value }));
+  const preview = (current: Record<string, unknown>, set: typeof setProp) =>
+    render
+      ? render(current as ComponentProps<C>, set)
+      : createElement(component as AnyComponent, current);
+
+  if (playgroundMode.role === "frame")
+    return (
+      <FramedPreview
+        name={name}
+        looks={looks}
+        previewWidth={previewWidth}
+        alignTop={previewHeight !== undefined}
+        initial={initial}
+      >
+        {(current, currentLook, set) => preview(withLook(current, currentLook), set)}
+      </FramedPreview>
+    );
 
   return (
+    // a container, so the layout follows the playground's width and not the screen's
+    <div className="playground-container">
     <div
-      className="flex flex-wrap overflow-hidden"
+      className="playground overflow-hidden"
       style={{ ...glassBox(p, 26), boxShadow: `0 20px 60px -34px ${p.shadow}`, color: p.ink }}
     >
-      <div className="flex flex-col min-w-0" style={{ flex: "999 1 min(540px, 100%)" }}>
-        <div
-          className="relative flex flex-1 items-center justify-center"
-          style={{ minHeight: 360, padding: "72px 28px", background: stageBackgrounds[stage][mode] }}
-        >
-          <span
-            className="absolute"
-            style={{ left: 22, top: 18, fontFamily: MONO, fontSize: 12, color: p.muted }}
+      <div className="playground-preview flex min-w-0 flex-col">
+        {playgroundMode.role === "host" ? (
+          <PreviewFrame
+            src={playgroundMode.src}
+            title={`${name} preview`}
+            height={previewHeight}
+            values={values}
+            look={look}
+            dark={isDark}
+            onSet={setProp}
+          />
+        ) : (
+          <PlaygroundStage
+            name={name}
+            look={looks ? look : undefined}
+            previewWidth={previewWidth}
+            alignTop={previewHeight !== undefined}
           >
-            {looks ? `Look: ${look} · ` : ""}
-            {mode}
-          </span>
-          <div className="relative inline-flex max-w-full">
-            {render
-              ? render(props as ComponentProps<C>, setProp)
-              : createElement(component as AnyComponent, props)}
-            <span
-              aria-hidden="true"
-              className="absolute pointer-events-none"
-              style={{ inset: -7, outline: "1.5px solid #A855F7" }}
-            />
-            <Handles color="#A855F7" inset={11} />
-            <span
-              aria-hidden="true"
-              className="absolute whitespace-nowrap pointer-events-none"
-              style={{
-                left: "50%",
-                bottom: -40,
-                transform: "translateX(-50%)",
-                padding: "3px 8px",
-                borderRadius: 6,
-                background: "#7E22CE",
-                color: "#fff",
-                fontFamily: MONO,
-                fontSize: 12,
-              }}
-            >
-              {name}
-            </span>
-          </div>
-        </div>
-        <CodeBlock label={`${name} code`} style={{ borderRadius: 0 }}>
-          {toJsx(name, props, initial)}
-        </CodeBlock>
+            {preview(props, setProp)}
+          </PlaygroundStage>
+        )}
       </div>
 
       <aside
         aria-label={`${name} properties`}
-        className="flex flex-col min-w-0"
-        style={{ flex: "1 1 280px", borderLeft: `1px solid ${p.edge}`, background: p.glass }}
+        className="playground-properties flex min-w-0 flex-col"
+        style={{ borderColor: p.edge, background: p.glass }}
       >
         <div
           className="flex items-center justify-between"
@@ -97,7 +102,7 @@ export default function Playground<C extends AnyComponent>({
           <span style={{ fontSize: 14, fontWeight: 700 }}>Properties</span>
           <span style={{ fontFamily: MONO, fontSize: 12, color: p.muted }}>{name}</span>
         </div>
-        <div className="flex flex-col gap-5" style={{ padding: 22 }}>
+        <div className="playground-panel flex flex-col gap-5" style={{ padding: 22 }}>
           {Object.entries(controls as Record<string, Control>).map(([prop, control]) => (
             <ControlField
               key={prop}
@@ -108,9 +113,19 @@ export default function Playground<C extends AnyComponent>({
             />
           ))}
           {looks && <Segmented label="Look" options={lookOptions} value={look} onPick={setLook} />}
-          <Switch label="Dark mode (whole page)" checked={dark.enabled} onChange={setDarkMode} />
+          <Switch
+            label={framed ? "Dark preview" : "Dark mode (whole page)"}
+            checked={framed ? isDark : dark.enabled}
+            onChange={framed ? setOwnDark : setDarkMode}
+          />
         </div>
       </aside>
+
+      {/* after the controls in the document, so the tab order matches every layout */}
+      <CodeBlock label={`${name} code`} className="playground-code" style={{ borderRadius: 0 }}>
+        {code ? code(props as ComponentProps<C>) : toJsx(name, props, initial, snippet)}
+      </CodeBlock>
+    </div>
     </div>
   );
 }

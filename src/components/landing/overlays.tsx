@@ -1,3 +1,4 @@
+import { Close } from "flowbite-react-icons/outline";
 import { useState, type CSSProperties } from "react";
 import { Button, Wireframe, showAlert, showDrawer, showModal, showToast } from "unicornial-ui";
 import { ACCENT, MONO } from "../../constants/landing";
@@ -192,7 +193,7 @@ export default function Overlays({ p }: { p: Palette }) {
               style={{ paddingBottom: 12, borderBottom: "1px solid rgba(20,18,31,0.06)" }}
             >
               <span style={{ fontWeight: 700, fontSize: 18 }}>Hello from the portal</span>
-              <span style={{ fontSize: 18, color: p.muted }}>✕</span>
+              <Close width={18} height={18} color={p.muted} />
             </div>
             <span style={{ fontSize: 14, color: p.body }}>
               This modal was created with showModal().

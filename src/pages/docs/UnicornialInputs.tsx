@@ -18,7 +18,9 @@ import {
   showToast,
   useForm,
 } from "unicornial-ui";
-import { Block, C, Card, CodeBlock, Grid, Row, Table, Text, type DemoProps } from "./ui";
+import { Block, C, Card, Grid, Row, Table, Text, type DemoProps } from "./ui";
+import { glassBackdrop } from "../../constants/docs";
+import CodeBlock from "../../components/atoms/codeBlock";
 
 // Validators live outside the components: see "Where to define validators".
 // Only regex() takes a message; the other rules have built-in messages in Spanish.
@@ -107,7 +109,7 @@ function LiveForm({ look }: DemoProps) {
           <UnicornialFileInput themeVariant={look} name="document" label="Document" />
           <UnicornialImageInput themeVariant={look} name="avatar" label="Avatar" />
         </Card>
-        <Card title="Form values" description="Updates as you type" look={look}>
+        <Card title="Form values" description="Updates as you type" look={look} className="@3xl:col-span-2">
           <FormValues />
           <Row>
             <Button type="submit" themeVariant={look}>Submit</Button>
@@ -155,7 +157,10 @@ export function SignUp() {
 
       <Block title="All the fields">
         <div className="@container">
-          <LiveForm look={look} />
+          {/* the glass cards need something behind them to blur */}
+          <div className="rounded-xl p-3" style={{ backgroundImage: look === "glass" ? glassBackdrop : undefined }}>
+            <LiveForm look={look} />
+          </div>
         </div>
       </Block>
 

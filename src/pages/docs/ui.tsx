@@ -1,49 +1,14 @@
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Surface } from "unicornial-ui";
-
-/** Code with a copy button. */
-export function CodeBlock({ children, label = "Code" }: { children: string; label?: string }) {
-  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
-
-  useEffect(() => {
-    if (state === "idle") return;
-    const timer = setTimeout(() => setState("idle"), 3000);
-    return () => clearTimeout(timer);
-  }, [state]);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(children);
-      setState("copied");
-    } catch {
-      setState("failed");
-    }
-  };
-
-  return (
-    <div className="flex min-w-0 items-start rounded-lg border border-border bg-hover">
-      <pre tabIndex={0} className="min-w-0 flex-1 overflow-x-auto p-4 pr-1 text-[13px] leading-relaxed">
-        <code className="font-mono">{children}</code>
-      </pre>
-      <button
-        type="button"
-        onClick={() => void copy()}
-        aria-label={`Copy ${label.toLowerCase()}`}
-        className="m-2 shrink-0 cursor-pointer rounded-md border border-border bg-bg px-2.5 py-1 text-xs font-medium focus-visible:outline-2 focus-visible:outline-accent"
-      >
-        {state === "copied" ? "Copied" : state === "failed" ? "Copy failed" : "Copy"}
-      </button>
-      <span role="status" className="sr-only">
-        {state === "copied" ? "Copied to the clipboard." : state === "failed" ? "Couldn't copy. Select the code and copy it by hand." : ""}
-      </span>
-    </div>
-  );
-}
+import CodeBlock from "../../components/atoms/codeBlock";
+import { slugify } from "../../utils/slugify";
 
 export function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex min-w-0 flex-col gap-3">
-      <h2 className="mt-4 text-xl font-semibold">{title}</h2>
+      <h2 id={`section-${slugify(title)}`} data-toc="2" tabIndex={-1} className="mt-4 scroll-mt-4 text-xl font-semibold">
+        {title}
+      </h2>
       {children}
     </section>
   );

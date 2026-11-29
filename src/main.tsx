@@ -8,6 +8,8 @@ import "./index.css";
 
 // the docs page is a separate chunk, so the landing doesn't download it
 const Docs = lazy(() => import("./pages/Docs"));
+// the playgrounds load this in a frame
+const Preview = lazy(() => import("./pages/preview"));
 
 /** `?mode=dark|light` wins; otherwise follow the system setting. */
 function initialDark() {
@@ -22,6 +24,7 @@ createRoot(document.getElementById("root")!).render(
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/docs/:section?/:item?" element={<Suspense fallback={<p role="status" className="p-6">Loading docs…</p>}><Docs /></Suspense>} />
+          <Route path="/preview/:slug" element={<Suspense fallback={<p role="status" className="preview-loading">Loading preview…</p>}><Preview /></Suspense>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

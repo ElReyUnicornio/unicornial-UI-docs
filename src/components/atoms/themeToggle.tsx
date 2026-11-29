@@ -1,8 +1,9 @@
-import ThemeIcon from "../icons/themeIcon";
+import { Moon, Sun } from "flowbite-react-icons/outline";
 import type { Palette } from "../../types/palette";
 
 export default function ThemeToggle({ p, setDark }: { p: Palette; setDark: (v: boolean) => void }) {
   const label = p.dark ? "Switch to light mode" : "Switch to dark mode";
+  const Icon = p.dark ? Sun : Moon;
   return (
     <button
       type="button"
@@ -12,7 +13,7 @@ export default function ThemeToggle({ p, setDark }: { p: Palette; setDark: (v: b
       className="flex items-center justify-center rounded-full cursor-pointer hover:bg-hover"
       style={{ width: 44, height: 44, border: 0, color: p.ink }}
     >
-      <ThemeIcon dark={p.dark} />
+      <Icon width={20} height={20} aria-hidden="true" />
     </button>
   );
 }

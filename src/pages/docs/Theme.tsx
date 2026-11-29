@@ -1,5 +1,7 @@
 import { Button, showToast, unicornialConfig, useTheme } from "unicornial-ui";
-import { Block, C, Card, CodeBlock, Row, Table, Text } from "./ui";
+import { Block, C, Card, Row, Table, Text } from "./ui";
+import Swatch from "../../components/docs/swatch";
+import CodeBlock from "../../components/atoms/codeBlock";
 
 const swatches = ["#7642ef", "#0369a1", "#047857", "#be185d"];
 
@@ -81,9 +83,9 @@ export default function Theme() {
           label="Default colors"
           head={["Key", "Light", "Dark"]}
           rows={[
-            ...colorKeys.map((key) => [key, colors[key], dark.colors[key]]),
-            ["header.background", colors.header.background, dark.colors.header.background],
-            ["header.border", colors.header.border, dark.colors.header.border],
+            ...colorKeys.map((key) => [key, <Swatch key="l" color={colors[key]} />, <Swatch key="d" color={dark.colors[key]} />]),
+            ["header.background", <Swatch key="l" color={colors.header.background} />, <Swatch key="d" color={dark.colors.header.background} />],
+            ["header.border", <Swatch key="l" color={colors.header.border} />, <Swatch key="d" color={dark.colors.header.border} />],
           ]}
         />
         <ColorDemo />

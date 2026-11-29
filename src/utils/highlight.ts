@@ -143,6 +143,13 @@ export function highlight(code: string, language: Language = "tsx"): Token[] {
     }
   }
 
+  // terminal commands only get their `#` comments tinted
+  if (language === "bash")
+    return code
+      .split(/(^#[^\n]*)/gm)
+      .filter(Boolean)
+      .map((value) => ({ type: value.startsWith("#") ? "comment" : "plain", value }));
+
   readCode(false);
   return tokens;
 }

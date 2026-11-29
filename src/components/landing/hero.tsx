@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { ArrowRight, Grid } from "flowbite-react-icons/outline";
 import { Wireframe } from "unicornial-ui";
 import { heroCode } from "../../constants/heroCode";
 import { ACCENT, MONO, README } from "../../constants/landing";
@@ -7,8 +8,6 @@ import type { Palette } from "../../types/palette";
 import Code from "../atoms/code";
 import Cursor from "../atoms/cursor";
 import Handles from "../atoms/handles";
-import ArrowRight from "../icons/arrowRight";
-import GridMark from "../icons/gridMark";
 import HeroForm from "./heroForm";
 import InstallBox from "./installBox";
 
@@ -47,7 +46,7 @@ export default function Hero({ p }: { p: Palette }) {
               color: p.muted,
             }}
           >
-            <GridMark color={p.link} />
+            <Grid width={12} height={12} color={p.link} aria-hidden="true" />
             v1.1.1 · open source · Apache 2.0
           </span>
           <h1
@@ -105,7 +104,7 @@ export default function Hero({ p }: { p: Palette }) {
               }}
             >
               Quick start
-              <ArrowRight />
+              <ArrowRight width={16} height={16} aria-hidden="true" />
             </a>
             <InstallBox p={p} />
           </div>

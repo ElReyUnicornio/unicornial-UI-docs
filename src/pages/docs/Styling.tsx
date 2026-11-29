@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Button, Input, Surface, Switch, useTheme, type ComponentParts, type ThemeVariant } from "unicornial-ui";
-import { Block, C, Card, CodeBlock, Row, Table, Text } from "./ui";
+import { Block, C, Card, Row, Table, Text } from "./ui";
+import CodeBlock from "../../components/atoms/codeBlock";
 
 /** A custom look, defined as data. */
 const square: ThemeVariant = {

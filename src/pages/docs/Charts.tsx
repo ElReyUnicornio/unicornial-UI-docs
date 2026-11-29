@@ -20,8 +20,8 @@ export default function Charts() {
         <Wireframe.Block shape="text" />
       </Wireframe>
       <Text>
-        Meanwhile, see the <Link className="underline" to="/docs/components">components</Link>{" "}
-        that are available today.
+        Meanwhile, see the components that are available today,{" "}
+        <Link className="underline" to="/docs/components">all in one list</Link>.
       </Text>
     </div>
   );

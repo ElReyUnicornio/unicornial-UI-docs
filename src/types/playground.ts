@@ -1,4 +1,7 @@
 import type { ComponentProps, ComponentType, ReactNode } from "react";
+import type { JsxOptions } from "../utils/toJsx";
+
+export type Look = "default" | "glass";
 
 type Labeled = { label?: string };
 
@@ -33,9 +36,33 @@ export type PlaygroundProps<C extends AnyComponent> = {
   defaults?: NoInfer<Partial<ComponentProps<C>>>;
   /** Adds the default / glass selector, passed as `themeVariant`. */
   looks?: boolean;
+  /** Width of the preview in px, for components that fill their container. */
+  previewWidth?: number;
+  /** Height of the preview in px. A tall one starts at the top, so a popover has room to open. */
+  previewHeight?: number;
+  /** Adjusts the generated JSX: leaves out library defaults, renames controlled props. */
+  snippet?: JsxOptions;
+  /** Replaces the generated JSX, e.g. for components used through a function. */
+  code?: (props: NoInfer<ComponentProps<C>>) => string;
   /** Custom preview, e.g. to connect `onChange` in controlled components. */
   render?: (
     props: NoInfer<ComponentProps<C>>,
     setProp: <K extends keyof ComponentProps<C>>(name: K, value: ComponentProps<C>[K]) => void,
   ) => ReactNode;
 };
+
+/** Where a Playground is rendering: on its own, around a preview frame, or inside that frame. */
+export type PlaygroundMode = { role: "inline" } | { role: "host"; src: string } | { role: "frame" };
+
+export type ToFrameMessage = {
+  type: "playground:state";
+  values: Record<string, unknown>;
+  look: Look;
+  dark: boolean;
+};
+
+export type FromFrameMessage =
+  | { type: "playground:ready" }
+  /** The search shortcut was pressed inside the frame. */
+  | { type: "playground:search" }
+  | { type: "playground:set"; prop: string; value: unknown };

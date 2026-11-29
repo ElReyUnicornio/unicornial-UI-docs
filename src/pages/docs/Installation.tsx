@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { Block, C, CodeBlock, Table, Text } from "./ui";
+import { Block, C, Table, Text } from "./ui";
+import CodeBlock from "../../components/atoms/codeBlock";
 
 export default function Installation() {
   return (
@@ -12,9 +13,9 @@ export default function Installation() {
       </Block>
 
       <Block title="Install the package">
-        <CodeBlock label="npm command">npm i unicornial-ui</CodeBlock>
-        <CodeBlock label="pnpm command">pnpm add unicornial-ui</CodeBlock>
-        <CodeBlock label="yarn command">yarn add unicornial-ui</CodeBlock>
+        <CodeBlock language="bash" label="npm command">npm i unicornial-ui</CodeBlock>
+        <CodeBlock language="bash" label="pnpm command">pnpm add unicornial-ui</CodeBlock>
+        <CodeBlock language="bash" label="yarn command">yarn add unicornial-ui</CodeBlock>
       </Block>
 
       <Block title="Add the ThemeProvider">
@@ -67,7 +68,7 @@ export default function App() {
           rows={[
             [<Link key="l" className="underline" to="/docs/theme">Theme</Link>, "Colors, dark mode, text styles and notifications."],
             [<Link key="l" className="underline" to="/docs/styling">Styling</Link>, "The glass look, your own looks and CSS variables."],
-            [<Link key="l" className="underline" to="/docs/components">Components</Link>, "Live examples with their main props."],
+            [<Link key="l" className="underline" to="/docs/components">Components</Link>, "What each one is for, with examples and the API reference."],
             [<Link key="l" className="underline" to="/docs/unicornial-inputs">Unicornial inputs</Link>, "Form fields with built-in state and validation."],
           ]}
         />

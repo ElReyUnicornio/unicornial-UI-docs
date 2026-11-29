@@ -9,6 +9,8 @@ type CodeBlockProps = {
   language?: Language;
   /** Names the snippet for screen readers. */
   label?: string;
+  /** No language row: the copy button sits beside the code. For short snippets. */
+  compact?: boolean;
   className?: string;
   style?: CSSProperties;
 };
@@ -18,6 +20,7 @@ export default function CodeBlock({
   children,
   language = "tsx",
   label = "Code",
+  compact = false,
   className = "",
   style,
 }: CodeBlockProps) {
@@ -40,19 +43,21 @@ export default function CodeBlock({
 
   return (
     <div
-      className={`flex min-w-0 flex-col ${className}`}
+      className={`relative flex min-w-0 ${compact ? "flex-row-reverse items-start" : "flex-col"} ${className}`}
       style={{
-        borderRadius: 18,
+        borderRadius: compact ? 12 : 18,
         background: CODE_BG,
         color: CODE_TEXT,
         fontFamily: MONO,
         ...style,
       }}
     >
-      <div className="flex items-center justify-between gap-3 pl-5.5 pr-2 pt-2">
-        <span aria-hidden="true" style={{ fontSize: 12, color: tokenColors.comment }}>
-          {language}
-        </span>
+      <div className={compact ? "shrink-0 p-1.5" : "flex items-center justify-between gap-3 pl-5.5 pr-2 pt-2"}>
+        {!compact && (
+          <span aria-hidden="true" style={{ fontSize: 12, color: tokenColors.comment }}>
+            {language}
+          </span>
+        )}
         <button
           type="button"
           onClick={() => void copyCode()}
@@ -66,7 +71,7 @@ export default function CodeBlock({
       <pre
         tabIndex={0}
         aria-label={label}
-        className="m-0 overflow-x-auto px-5.5 pt-1 pb-5 focus-visible:outline-2 focus-visible:outline-violet-400"
+        className={`m-0 min-w-0 overflow-x-auto focus-visible:outline-2 focus-visible:outline-violet-400 ${compact ? "flex-1 py-2 pl-4" : "px-5.5 pt-1 pb-5"}`}
         style={{ fontFamily: MONO, fontSize: 13, lineHeight: 1.75 }}
       >
         <code style={{ fontFamily: "inherit" }}>

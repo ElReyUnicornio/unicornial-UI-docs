@@ -1,4 +1,4 @@
-import { Button, showToast, unicornialConfig, useTheme } from "unicornial-ui";
+import { Alert, Button, showToast, unicornialConfig, useTheme } from "unicornial-ui";
 import { Block, C, Card, Row, Table, Text } from "./ui";
 import Swatch from "../../components/docs/swatch";
 import CodeBlock from "../../components/atoms/codeBlock";
@@ -84,10 +84,20 @@ export default function Theme() {
           head={["Key", "Light", "Dark"]}
           rows={[
             ...colorKeys.map((key) => [key, <Swatch key="l" color={colors[key]} />, <Swatch key="d" color={dark.colors[key]} />]),
-            ["header.background", <Swatch key="l" color={colors.header.background} />, <Swatch key="d" color={dark.colors.header.background} />],
-            ["header.border", <Swatch key="l" color={colors.header.border} />, <Swatch key="d" color={dark.colors.header.border} />],
+            ["surface.background", <Swatch key="l" color={colors.surface.background} />, <Swatch key="d" color={dark.colors.surface.background} />],
+            ["surface.border", <Swatch key="l" color={colors.surface.border} />, <Swatch key="d" color={dark.colors.surface.border} />],
           ]}
         />
+        <Text>
+          <C>surface</C> colors <C>Header</C>, <C>Sidebar</C> and fields with{" "}
+          <C>variant="filled"</C>. Despite its name, the <C>Surface</C> component uses{" "}
+          <C>background</C> and <C>border</C>.
+        </Text>
+        <Alert variant="warning">
+          Before 1.2.1 this key was <C>header</C>. A config that still uses <C>header</C> is
+          ignored without a warning: rename it in <C>colors</C>, <C>dark.colors</C>,{" "}
+          <C>setColors()</C>, <C>currentColors</C> and the <C>--theme-header-*</C> CSS variables.
+        </Alert>
         <ColorDemo />
       </Block>
 
@@ -106,6 +116,28 @@ export default function Theme() {
 // anywhere inside the provider
 const { dark, setDarkMode } = useTheme();
 setDarkMode(!dark.enabled);`}</CodeBlock>
+      </Block>
+
+      <Block title="Global look">
+        <Text>
+          <C>theme.themeVariant</C> sets the look every component uses when it gets no{" "}
+          <C>themeVariant</C> prop, including the ones opened with <C>showModal</C>,{" "}
+          <C>showAlert</C>, <C>showDrawer</C> and <C>showToast</C>. It starts as{" "}
+          <C>"default"</C>. Change it later with <C>setThemeVariant()</C>.
+        </Text>
+        <CodeBlock label="global look">{`<ThemeProvider config={{ theme: { themeVariant: "glass" } }}>
+  <App />
+</ThemeProvider>
+
+// anywhere inside the provider
+const { themeVariant, setThemeVariant } = useTheme();
+setThemeVariant("default");`}</CodeBlock>
+        <Text>
+          A <C>themeVariant</C> prop still wins over the global look, and{" "}
+          <C>themeVariant="default"</C> brings one component back to the base look. If you
+          define <C>variants.default</C>, its styles apply to every component while the global
+          look is <C>"default"</C>, so give your own looks another name.
+        </Text>
       </Block>
 
       <Block title="Text and notifications">
@@ -131,6 +163,7 @@ setDarkMode(!dark.enabled);`}</CodeBlock>
           head={["Name", "What it is"]}
           rows={[
             ["colors, dark, text, notifications, variants", "The current theme values."],
+            ["themeVariant", "The global look."],
             ["currentColors", "The colors of the active mode."],
             ["env", "The env values."],
             ["enabled", "true when a ThemeProvider is mounted."],
@@ -138,6 +171,7 @@ setDarkMode(!dark.enabled);`}</CodeBlock>
             ["setDark(dark)", "Changes the dark settings, including dark.colors."],
             ["setDarkMode(boolean)", "Turns dark mode on or off."],
             ["setText, setNotifications", "Change those parts of the theme."],
+            ["setThemeVariant(name)", "Changes the global look."],
             ["setVariant(name, variant)", "Adds or extends a look."],
             ["setTheme(partial), setEnv(partial)", "Merge any part of the theme or env."],
           ]}

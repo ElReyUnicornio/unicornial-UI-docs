@@ -13,6 +13,7 @@ import RadioPage from "../pages/docs/components/radio";
 import SliderPage from "../pages/docs/components/slider";
 import SpinnerPage from "../pages/docs/components/spinner";
 import ProgressBarPage from "../pages/docs/components/progressBar";
+import SortablePage from "../pages/docs/components/sortable";
 import AlertPage from "../pages/docs/components/alert";
 import ToastPage from "../pages/docs/components/toast";
 import AlertDialogPage from "../pages/docs/components/alertDialog";
@@ -57,6 +58,7 @@ export const componentCategories: ComponentCategory[] = [
       { slug: "slider", label: "Slider", description: "A number from a range, when the exact value matters less than the position.", Page: SliderPage },
       { slug: "spinner", label: "Spinner", description: "An exact number, typed or stepped with buttons.", Page: SpinnerPage },
       { slug: "progress-bar", label: "ProgressBar", description: "How far a task has gone, or that it is still running.", Page: ProgressBarPage },
+      { slug: "sortable", label: "Sortable", description: "A list people reorder by dragging, or with the keyboard.", Page: SortablePage },
     ],
   },
   {

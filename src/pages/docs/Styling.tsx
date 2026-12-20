@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Button, Input, Surface, Switch, useTheme, type ComponentParts, type ThemeVariant } from "unicornial-ui";
 import { Block, C, Card, Row, Table, Text } from "./ui";
 import CodeBlock from "../../components/atoms/codeBlock";
@@ -42,6 +43,9 @@ const parts = {
   sidebar: { root: 1, header: 1, button: 1 },
 } satisfies { [C in keyof ComponentParts]: Record<ComponentParts[C], 1> };
 
+const backdrop =
+  "radial-gradient(60% 90% at 10% 0%, rgba(125,211,252,0.45), transparent), radial-gradient(60% 90% at 90% 100%, rgba(192,132,252,0.5), transparent)";
+
 function LookDemo() {
   const { setVariant } = useTheme();
   useEffect(() => setVariant("square", square), [setVariant]);
@@ -65,7 +69,7 @@ function LookDemo() {
       </Row>
       <div
         className="rounded-xl p-4"
-        style={{ backgroundImage: "radial-gradient(60% 90% at 10% 0%, rgba(125,211,252,0.45), transparent), radial-gradient(60% 90% at 90% 100%, rgba(192,132,252,0.5), transparent)" }}
+        style={{ backgroundImage: backdrop }}
       >
         <Surface themeVariant={look} className="flex flex-col gap-3">
           <Input themeVariant={look} id="look-demo" label="Email" placeholder="you@example.com" />
@@ -75,6 +79,22 @@ function LookDemo() {
             <Button type="button" variant="outline" themeVariant={look}>Cancel</Button>
           </Row>
         </Surface>
+      </div>
+    </Card>
+  );
+}
+
+function SolidDemo() {
+  return (
+    <Card
+      title="Translucent and solid"
+      description="Both use the glass look; the second one has the solid class."
+      code={`<Surface themeVariant="glass">Translucent</Surface>
+<Surface themeVariant="glass" className="solid">Solid</Surface>`}
+    >
+      <div className="grid gap-3 rounded-xl p-4 sm:grid-cols-2" style={{ backgroundImage: backdrop }}>
+        <Surface themeVariant="glass">Translucent</Surface>
+        <Surface themeVariant="glass" className="solid">Solid</Surface>
       </div>
     </Card>
   );
@@ -103,6 +123,30 @@ export default function Styling() {
 showDrawer("Title", <p>Content</p>, undefined, "glass", "left");
 showAlert("warning", "Continue?", "glass");
 showToast("Saved", "success", undefined, 4000, "glass");`}</CodeBlock>
+        <Text>
+          To use one look everywhere, set it once with <C>theme.themeVariant</C> or{" "}
+          <C>setThemeVariant()</C> instead of repeating the prop. See{" "}
+          <Link className="underline" to="/docs/theme">Theme</Link>.
+        </Text>
+      </Block>
+
+      <Block title="Solid glass panels">
+        <Text>
+          In the <C>glass</C> look, <C>className="solid"</C> turns a <C>Surface</C> or a{" "}
+          <C>Modal</C> into a flat, almost opaque panel, in light and dark mode. Surfaces nested
+          inside stay translucent unless they have the class too, and your <C>style</C> still
+          wins. In the default look the class does nothing.
+        </Text>
+        <SolidDemo />
+        <Text>
+          <C>showModal</C> doesn't take classes. To open a solid modal from code, use{" "}
+          <C>instantiate</C>:
+        </Text>
+        <CodeBlock label="solid modal">{`instantiate(({ close }) => (
+  <Modal title="Title" themeVariant="glass" className="solid" onClose={close}>
+    <p>Content</p>
+  </Modal>
+));`}</CodeBlock>
       </Block>
 
       <Block title="Create your own look">
@@ -150,7 +194,7 @@ showToast("Saved", "success", undefined, 4000, "glass");`}</CodeBlock>
             ["--theme-primary-from, --theme-primary-to", "The ends of the primary button gradient."],
             ["--theme-secondary", "The secondary color."],
             ["--theme-text, --theme-background, --theme-border", "Base colors."],
-            ["--theme-header-background, --theme-header-border", "Header and sidebar colors."],
+            ["--theme-surface-background, --theme-surface-border", "Header, sidebar and filled field colors (colors.surface)."],
             ["--theme-soft", "A slightly shifted background."],
           ]}
         />

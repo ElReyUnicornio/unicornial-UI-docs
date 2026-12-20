@@ -14,10 +14,11 @@ const guides: Record<string, string> = {
 const keywords: Record<string, string> = {
   components: "overview list index",
   installation: "install npm pnpm yarn ThemeProvider setup",
-  theme: "useTheme dark mode colors setDarkMode config apiUrl",
-  styling: "themeVariant glass useVariant css variables",
+  theme: "useTheme dark mode colors surface setDarkMode setThemeVariant config apiUrl",
+  styling: "themeVariant setThemeVariant glass solid useVariant css variables",
   "unicornial-inputs": "Form useForm useFormField Validate validation UnicornialInput UnicornialSelect",
   "components/radio": "RadioGroup",
+  "components/sortable": "drag drop reorder order list handle",
   "components/toast": "showToast notification snackbar",
   "components/alert-dialog": "showAlert confirm",
   "components/modal": "showModal instantiate dialog",

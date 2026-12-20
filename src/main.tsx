@@ -26,13 +26,29 @@ createRoot(document.getElementById("root")!).render(
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Landing />} />
-          <Route path="/docs/:section?/:item?" element={<Suspense fallback={<DocsSkeleton />}><Docs /></Suspense>} />
-          <Route path="/preview/:slug" element={<Suspense fallback={<PreviewSkeleton />}><Preview /></Suspense>} />
+          <Route
+            path="/docs/:section?/:item?"
+            element={
+              <Suspense fallback={<DocsSkeleton />}>
+                <Docs />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/preview/:slug"
+            element={
+              <Suspense fallback={<PreviewSkeleton />}>
+                <Preview />
+              </Suspense>
+            }
+          />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
       {/* the playgrounds load /preview in a frame; those are not page views */}
-      <Analytics beforeSend={(event) => (new URL(event.url).pathname.startsWith("/preview/") ? null : event)} />
+      <Analytics
+        beforeSend={(event) => (new URL(event.url).pathname.startsWith("/preview/") ? null : event)}
+      />
     </ThemeProvider>
   </StrictMode>,
 );

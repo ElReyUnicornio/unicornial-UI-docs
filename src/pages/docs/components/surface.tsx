@@ -19,27 +19,46 @@ export default function SurfacePage() {
         />
       }
       examples={
-        <Example
-          title="Card"
-          code={`<Surface>
+        <>
+          <Example
+            title="Card"
+            code={`<Surface>
   <h3>Title</h3>
   <p>Any content.</p>
 </Surface>`}
-        >
-          {(look) => (
-            <>
-              <Surface themeVariant={look}>
+          >
+            {(look) => (
+              <>
+                <Surface themeVariant={look}>
+                  <h4 className="font-semibold">Title</h4>
+                  <p className="text-sm">Any content.</p>
+                </Surface>
+              </>
+            )}
+          </Example>
+          <Example
+            title="Solid glass panel"
+            description={`In the glass look, className="solid" makes it flat and almost opaque. Nested surfaces stay translucent.`}
+            comparable={false}
+            code={`<Surface themeVariant="glass" className="solid">
+  <h3>Title</h3>
+  <Surface themeVariant="glass">Still translucent</Surface>
+</Surface>`}
+          >
+            {(look) => (
+              <Surface themeVariant={look} className="solid flex flex-col gap-3">
                 <h4 className="font-semibold">Title</h4>
-                <p className="text-sm">Any content.</p>
+                <Surface themeVariant={look} className="text-sm">Still translucent</Surface>
               </Surface>
-            </>
-          )}
-        </Example>
+            )}
+          </Example>
+        </>
       }
       api={[
         {
           title: "Props",
           rows: [
+            { name: "className", type: "string", description: "Add \"solid\" for a flat, almost opaque panel in the glass look." },
             { name: "...", type: "div attributes", description: "Everything a native <div> accepts." },
           ],
         },

@@ -67,6 +67,7 @@ export default function ModalPage() {
             { name: "title", type: "ReactNode", description: "Heading of the dialog." },
             { name: "onClose", type: "() => void", description: "Runs on the close button, Escape or a click outside." },
             { name: "children", type: "ReactNode", description: "Body of the dialog." },
+            { name: "className", type: "string", description: "Add \"solid\" for a flat, almost opaque dialog in the glass look. To open one from code, use instantiate." },
           ],
         },
         {
